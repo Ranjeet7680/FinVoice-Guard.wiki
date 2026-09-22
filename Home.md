@@ -28,7 +28,8 @@ Unlike generic chatbot wrappers, FinVoice Guard operates with **deterministic po
 | 🔒 **Audit Center & Merkle Forensics** | **[https://frontend-weld-nu-50.vercel.app/dashboard/audit](https://frontend-weld-nu-50.vercel.app/dashboard/audit)** | `SEALED` | SHA-256 Merkle root verification & export |
 | ⚙️ **Deterministic Policy Engine** | **[https://frontend-weld-nu-50.vercel.app/dashboard/policies](https://frontend-weld-nu-50.vercel.app/dashboard/policies)** | `ENFORCED` | Rules FRAUD-V3.2, COLL-04, OPT-OUT-01 |
 | 🎙️ **Voice Agents Runtime** | **[https://frontend-weld-nu-50.vercel.app/dashboard/agents](https://frontend-weld-nu-50.vercel.app/dashboard/agents)** | `READY` | ElevenLabs multilingual model configuration |
-| 💻 **GitHub Source Repository** | **[Ranjeet7680/FinVoice-Guard](https://github.com/Ranjeet7680/FinVoice-Guard)** | `PUBLIC` | Full monorepo with Next.js & FastAPI |
+| 🎥 **[Live Demo Video Walkthrough](Demo-Video)** | **[LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7508174543690137602)** | `WATCH` | Full recorded video walkthrough |
+| 💻 **[GitHub Source Repository](https://github.com/Ranjeet7680/FinVoice-Guard)** | **[Ranjeet7680/FinVoice-Guard](https://github.com/Ranjeet7680/FinVoice-Guard)** | `PUBLIC` | Full monorepo with Next.js & FastAPI |
 
 ---
 
