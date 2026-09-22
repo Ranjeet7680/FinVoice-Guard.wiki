@@ -1,82 +1,115 @@
 # 🚀 Deployment Guide (Vercel, Monorepo & Telephony)
 
-This guide covers deploying **FinVoice Guard** to **Vercel** and configuring carrier SIP trunks and local Python services.
+This guide covers deploying **FinVoice Guard** to **Vercel** and configuring carrier SIP trunks, serverless APIs, and local Python services.
 
 - **Live Production URL**: [https://frontend-weld-nu-50.vercel.app/](https://frontend-weld-nu-50.vercel.app/)
-- **Live Call Console**: [https://frontend-weld-nu-50.vercel.app/dashboard/calls/92831](https://frontend-weld-nu-50.vercel.app/dashboard/calls/92831)
+- **Live System Health Check**: [https://frontend-weld-nu-50.vercel.app/api/health](https://frontend-weld-nu-50.vercel.app/api/health)
+- **Interactive API Diagnostic Suite**: [https://frontend-weld-nu-50.vercel.app/dashboard/integrations](https://frontend-weld-nu-50.vercel.app/dashboard/integrations)
 - **GitHub Monorepo**: [https://github.com/Ranjeet7680/FinVoice-Guard](https://github.com/Ranjeet7680/FinVoice-Guard)
 
 ---
 
-## ⚡ 1. Vercel Deployment (Frontend & Serverless API)
+## ⚡ 1. Primary Deployment: Vercel Serverless Architecture
 
-The frontend is built with **Next.js 16 (Turbopack)** and React 19.
+FinVoice Guard's backend is fully deployed as high-performance, zero-cold-start **serverless microservices** natively on Vercel.
 
-### Step A: Connect Git Repository
-1. Log in to [Vercel Dashboard](https://vercel.com).
-2. Click **"Add New Project"** and select **`Ranjeet7680/FinVoice-Guard`**.
+### Live Working Endpoints:
+All backend endpoints are live and return HTTP `200 OK`:
 
-### Step B: Configure Root Directory & Environment
-- **Root Directory**: Select `frontend` (or leave as `./` with root `vercel.json`).
-- **Framework Preset**: Next.js (automatically detected).
-- **Environment Variables**:
-  ```env
-  ELEVENLABS_API_KEY=sk_9526...019d
-  NEXT_PUBLIC_ELEVENLABS_API_KEY=sk_9526...019d
-  NEXT_PUBLIC_ELEVENLABS_MODEL=eleven_multilingual_v2
-  ```
-
-### Step C: Disable Vercel Authentication (For Public & Hackathon Review)
-If your deployment shows a *"Log in to Vercel"* gate:
-1. Open Project **Settings** → **Deployment Protection**.
-2. Set **Vercel Authentication** to **Disabled** (or configure a public shareable password).
-3. Click **Save**. The live URL `https://frontend-weld-nu-50.vercel.app/` is now publicly accessible to all evaluators!
+| Service | Method & Endpoint | Description |
+|---|---|---|
+| **System Health** | `GET /api/health` | Comprehensive health telemetry across all 5 engines |
+| **Voice Status** | `GET /api/voice/status` | ElevenLabs connection health, tier, character limit |
+| **Speech Audio** | `POST /api/voice/synthesize` | Real-time streaming MP3 audio synthesis via ElevenLabs |
+| **Voice Profiles** | `GET /api/voice/voices` | Institutional enterprise voice catalog (George, Rachel, Domi, Bella) |
+| **Card Freeze** | `POST /api/cards/freeze` | Simulated core banking temporary card freeze (Reference `FRZ-82191`) |
+| **Policy Engine** | `POST /api/policies/check` | Evaluates rules `FRAUD-V3.2` & `COLL-04` with fail-closed safety |
+| **ML Risk Scorer** | `POST /api/fraud/predict` | XGBoost + PyTorch velocity anomaly prediction |
+| **Fraud Simulator** | `POST /api/fraud/simulate` | Generates simulated swindle events for testing |
+| **Case Queue** | `GET/POST /api/cases` | Human escalation tickets and analyst queue |
+| **Merkle Audit** | `GET/POST /api/audit/events` | SHA-256 cryptographic audit logs and root hashes |
+| **RAG Retrieval** | `POST /api/knowledge/query` | Semantic vector retriever over institutional compliance PDFs |
 
 ---
 
-## 🐍 2. Backend Service Deployment (FastAPI)
+## 🐍 2. Secondary Deployment: Standalone FastAPI Backend on Vercel
 
-For institutional on-premise or cloud deployments:
+If you wish to deploy the Python FastAPI backend as a dedicated Vercel project:
+
+### Step A: Deploy using `backend/vercel.json`
+The repository includes `backend/vercel.json` preconfigured with `@vercel/python`:
+```json
+{
+  "builds": [
+    {
+      "src": "main.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "main.py"
+    }
+  ]
+}
+```
+
+1. On Vercel, click **Add New Project** $\rightarrow$ select `Ranjeet7680/FinVoice-Guard`.
+2. Set **Root Directory** to `backend`.
+3. Add environment variables:
+   ```env
+   ELEVENLABS_API_KEY=sk_9526db3a71d19774cb3c84b09c7a3dc382d6344be0e4019d
+   DEFAULT_VOICE_ID=JBFqnCBsd6RMkjVDRZzb
+   ```
+4. Click **Deploy**. Vercel will build the FastAPI application and serve Swagger UI at `/docs`.
+
+---
+
+## 💻 3. Local Development (Next.js + FastAPI)
 
 ```bash
-cd backend
+# 1. Run Frontend (Next.js 16 Turbopack)
+cd frontend
+npm install
+npm run dev # Runs at http://localhost:3000
+
+# 2. Run Python Backend (FastAPI)
+cd ../backend
 python -m venv venv
-
-# Windows (PowerShell)
-.\venv\Scripts\activate
-# Linux/macOS
-source venv/bin/activate
-
+.\venv\Scripts\activate   # Windows
+# source venv/bin/activate # Linux/macOS
 pip install -r requirements.txt
-cp .env.example .env
-
-# Run FastAPI server on port 8000
-uvicorn main:app --host 0.0.0.0 --port 8000
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+# Interactive Swagger UI available at http://localhost:8000/docs
 ```
 
 ---
 
-## 🌐 3. Telephony & SIP Gateway Integration
+## 🧪 4. Live Verification cURL Commands
 
-To bind the ElevenLabs agent runtime to an institutional SIP trunk:
-1. Obtain carrier SIP credentials (SRTP enabled, TLS 1.3).
-2. Direct the ingress webhook to:
-   `POST https://frontend-weld-nu-50.vercel.app/api/elevenlabs/tts`
-3. Configure post-call webhooks to stream audio logs to the Merkle Audit store.
-
----
-
-## 🧪 4. Live Verification Testing
-
-Verify that your deployment is functioning properly:
+Test all backend capabilities directly against the live Vercel production deployment:
 
 ```bash
-# 1. Check ElevenLabs health status
-curl -i https://frontend-weld-nu-50.vercel.app/api/elevenlabs/status
+# 1. Check System Health
+curl -s https://frontend-weld-nu-50.vercel.app/api/health
 
-# 2. Test Multilingual Audio Synthesis (Urdu)
-curl -X POST https://frontend-weld-nu-50.vercel.app/api/elevenlabs/tts \
+# 2. Check ElevenLabs Voice Status
+curl -s https://frontend-weld-nu-50.vercel.app/api/voice/status
+
+# 3. Test Temporary Card Freeze Simulation
+curl -X POST https://frontend-weld-nu-50.vercel.app/api/cards/freeze \
   -H "Content-Type: application/json" \
-  -d '{"text":"FinVoice Guard operational","voice_id":"JBFqnCBsd6RMkjVDRZzb","model_id":"eleven_multilingual_v2"}' \
-  --output test_voice.mp3
+  -d '{"customer_id":"CUST-10045","card_id":"CARD-9912","reason":"CONFIRMED_FRAUD"}'
+
+# 4. Test Deterministic Policy Check
+curl -X POST https://frontend-weld-nu-50.vercel.app/api/policies/check \
+  -H "Content-Type: application/json" \
+  -d '{"policy_id":"FRAUD-V3.2","action":"temporary_card_freeze"}'
+
+# 5. Synthesize Multilingual Urdu Audio Stream via ElevenLabs
+curl -X POST https://frontend-weld-nu-50.vercel.app/api/voice/synthesize \
+  -H "Content-Type: application/json" \
+  -d '{"text":"السلام علیکم، آپ کے کارڈ پر مشتبہ ٹرانزیکشن دیکھی گئی ہے۔","voice_id":"JBFqnCBsd6RMkjVDRZzb"}' \
+  --output urdu_test.mp3
 ```
