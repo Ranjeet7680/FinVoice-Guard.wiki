@@ -2,6 +2,8 @@
 
 🚀 **[Live Vercel Application ↗](https://frontend-weld-nu-50.vercel.app/)**  
 🛡️ **[Tactical Call Console ↗](https://frontend-weld-nu-50.vercel.app/dashboard/calls/92831)**  
+⚡ **[Fraud Operations & Simulator ↗](https://frontend-weld-nu-50.vercel.app/dashboard/fraud)**  
+💻 **[AI / ML Control Center ↗](https://frontend-weld-nu-50.vercel.app/dashboard/developer)**  
 📦 **[GitHub Repository ↗](https://github.com/Ranjeet7680/FinVoice-Guard)**
 
 ---
@@ -11,6 +13,11 @@
 - [Product Overview](Product-Overview)
 - [Box L Technical Architecture](Box-L-Technical-Architecture)
 - [5-Step Deterministic Call Flow](5-Step-Deterministic-Call-Flow)
+
+**Stage 2 Full MVP Modules**
+- [Fraud Operations & Simulator](Fraud-Operations-and-Simulator)
+- [AI Developer Center & Red Team](AI-Developer-Center-and-Red-Team)
+- [What is Real vs Mock Matrix](What-is-Real-vs-Mock)
 
 **Idea Canvas (Stage 1)**
 - [Component Justifications](Component-Justifications)
