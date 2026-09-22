@@ -6,6 +6,20 @@ Personal data boundaries are explicitly demarcated with **`●`** to demonstrate
 
 ---
 
+## 🎥 Live End-to-End System Demonstration
+
+<div align="center">
+
+<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7508174543690137602?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
+
+<p>
+  <b><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7508174543690137602">▶ Watch the Full Live Demonstration on LinkedIn</a></b>
+</p>
+
+</div>
+
+---
+
 ## 🏛️ Architectural Diagram
 
 ```text

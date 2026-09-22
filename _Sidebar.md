@@ -10,6 +10,7 @@
 
 **Core Architecture**
 - [Home](Home)
+- [🎥 Live Demo Video](Demo-Video)
 - [Product Overview](Product-Overview)
 - [Box L Technical Architecture](Box-L-Technical-Architecture)
 - [5-Step Deterministic Call Flow](5-Step-Deterministic-Call-Flow)
