@@ -29,7 +29,7 @@ DEFAULT_VOICE_ID=JBFqnCBsd6RMkjVDRZzb
 
 ## 🎧 Interactive Voice Sandbox
 
-Visit **[`/dashboard/agents`](https://frontend-ranjeet7680s-projects.vercel.app/dashboard/agents)**:
+Visit **[`/dashboard/agents`](https://frontend-weld-nu-50.vercel.app/dashboard/agents)**:
 - Live API status: `ELEVENLABS CONNECTED`
 - Switch between George, Rachel, Domi, and Bella.
 - Customize script prompts in Urdu (`اردو`), Arabic (`العربية`), Hindi (`हिंदी`), or English.
