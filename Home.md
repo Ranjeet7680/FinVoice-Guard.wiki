@@ -44,6 +44,7 @@ Unlike generic chatbot wrappers, FinVoice Guard operates with **deterministic po
 | 🏥 **[Clinical Pre-Authorization](Clinical-Pre-Authorization-Workflow)** | Operations | Hospital provider intake, clinical peer review, and dual clinician co-sign gates. |
 | 🔒 **[Immutable Merkle Audit Forensics](Immutable-Merkle-Audit-Forensics)** | Security | SHA-256 Merkle tree verification, root sealing, and CBUAE export package generation. |
 | 🎙️ **[ElevenLabs Multilingual Integration](ElevenLabs-Integration)** | Audio Runtime | `eleven_multilingual_v2` deployment, sub-200ms roundtrip audio, and voice profiles. |
+| 🗣️ **[Interactive Voice Intercom & Brand](Interactive-Voice-Intercom-and-Brand)** | Conversational AI | Live microphone conversational agent, custom brand identity, and welcome boot sequence. |
 | 🚀 **[Vercel & Production Deployment](Deployment-Guide)** | Engineering | Complete setup guide for Next.js, FastAPI, Vercel deployment, and environment variables. |
 | 📊 **[Stage 1 Metrics & Measurement](Stage-1-Metrics-and-Measurement)** | Benchmarks | Latency targets, fail-closed verification, and fraud mitigation accuracy. |
 | 🔐 **[Failure Handling & Fail-Closed Behavior](Failure-Handling-and-Fail-Closed)** | Reliability | Timeout policies, carrier network drops, and circuit breakers. |
